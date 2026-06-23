@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toolbox Dashboard</title>
+    <!-- Tailwind CSS 用於快速構建大地色系美觀介面 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- 引入 FontAwesome 圖標 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入 qrcode.js 用於即時生成 QR Code -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <!-- PWA 設定 -->
+    <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22Toolbox%20Dashboard%22,%22short_name%22:%22Toolbox%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%23f5f5f4%22,%22theme_color%22:%22%2378350f%22}">
+    <meta name="theme-color" content="#78350f">
+</head>
+<body class="bg-[#FDFBF7] text-[#4A3E3D] font-sans antialiased min-height-screen flex flex-col">
+
+    <!-- HEADER (精簡的 HERO 位置) -->
+    <header class="bg-[#F5EBE0] border-b border-[#E3D5CA] py-4 px-6 shadow-sm">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="showDashboard()">
+                <i class="fa-solid fa-cubes text-[#8C7853] text-2xl"></i>
+                <h1 class="text-xl font-bold tracking-wide text-[#5C4D3C]">WorkSpace <span class="text-sm font-normal text-[#8C7853]">Dashboard</span></h1>
+            </div>
+            <nav id="nav-back" class="hidden">
+                <button onclick="showDashboard()" class="text-sm bg-[#8C7853] text-white px-4 py-1.5 rounded-lg hover:bg-[#766342] transition shadow-xs cursor-pointer">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> 返回儀表板
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="flex-grow max-w-6xl w-full mx-auto p-6">
+        
+        <!-- ================= DASHBOARD 首頁 ================= -->
+        <section id="dashboard-view" class="space-y-6">
+            <div class="border-l-4 border-[#8C7853] pl-3">
+                <h2 class="text-lg font-semibold text-[#5C4D3C]">日常辦公小工具</h2>
+                <p class="text-xs text-gray-500">點擊以下卡片開始使用功能，未來將支持更多擴展。</p>
+            </div>
+
+            <!-- 工具卡片網格 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 卡片 1: 短網址 -->
+                <div onclick="switchTool('url-tool')" class="bg-white p-6 rounded-2xl border border-[#E3D5CA] shadow-xs hover:shadow-md hover:border-[#8C7853] transition duration-300 cursor-pointer flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 bg-[#F5EBE0] text-[#8C7853] rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#8C7853] group-hover:text-white transition duration-300">
+                            <i class="fa-solid fa-link text-xl"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-[#5C4D3C] mb-2">縮短網址工具</h3>
+                        <p class="text-xs text-gray-500 leading-relaxed">快速將冗長的網址轉換為精簡連結，方便分享與複製。</p>
+                    </div>
+                    <div class="text-right mt-4 text-xs font-semibold text-[#8C7853]">開啟工具 <i class="fa-solid fa-chevron-right ml-1"></i></div>
+                </div>
+
+                <!-- 卡片 2: 番茄鐘 -->
+                <div onclick="switchTool('pomodoro-tool')" class="bg-white p-6 rounded-2xl border border-[#E3D5CA] shadow-xs hover:shadow-md hover:border-[#8C7853] transition duration-300 cursor-pointer flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 bg-[#F5EBE0] text-[#E07A5F] rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#E07A5F] group-hover:text-white transition duration-300">
+                            <i class="fa-regular fa-clock text-xl"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-[#5C4D3C] mb-2">番茄時鐘</h3>
+                        <p class="text-xs text-gray-500 leading-relaxed">25分鐘專注 + 5分鐘休息，科學化管理你的工作節奏與效率。</p>
+                    </div>
+                    <div class="text-right mt-4 text-xs font-semibold text-[#8C7853]">開啟工具 <i class="fa-solid fa-chevron-right ml-1"></i></div>
+                </div>
+
+                <!-- 卡片 3: QR Code -->
+                <div onclick="switchTool('qrcode-tool')" class="bg-white p-6 rounded-2xl border border-[#E3D5CA] shadow-xs hover:shadow-md hover:border-[#8C7853] transition duration-300 cursor-pointer flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 bg-[#F5EBE0] text-[#3D5A80] rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#3D5A80] group-hover:text-white transition duration-300">
+                            <i class="fa-solid fa-qrcode text-xl"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-[#5C4D3C] mb-2">QR Code 產生器</h3>
+                        <p class="text-xs text-gray-500 leading-relaxed">輸入任意文字或網址，即時派生出二維碼並支持圖片下載。</p>
+                    </div>
+                    <div class="text-right mt-4 text-xs font-semibold text-[#8C7853]">開啟工具 <i class="fa-solid fa-chevron-right ml-1"></i></div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= 工具頁面貨櫃 ================= -->
+        <section id="tool-container" class="hidden max-w-2xl mx-auto mt-4">
+            
+            <!-- 工具 1: 縮短網址 -->
+            <div id="url-tool" class="tool-view hidden bg-white p-8 rounded-2xl border border-[#E3D5CA] shadow-sm">
+                <h2 class="text-xl font-bold text-[#5C4D3C] mb-4"><i class="fa-solid fa-link mr-2 text-[#8C7853]"></i>縮短網址工具</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">請輸入長網址：</label>
+                        <input type="url" id="long-url" placeholder="https://example.com/very/long/path/here..." class="w-full px-4 py-2 border border-[#E3D5CA] rounded-xl focus:outline-hidden focus:border-[#8C7853] text-sm">
+                    </div>
+                    <button onclick="shortenUrl()" class="w-full bg-[#8C7853] text-white py-2.5 rounded-xl font-medium hover:bg-[#766342] transition text-sm cursor-pointer">生成短連結</button>
+                    
+                    <div id="short-url-result" class="hidden p-4 bg-[#F5EBE0] rounded-xl border border-[#E3D5CA] mt-4 flex justify-between items-center">
+                        <span id="result-url" class="text-sm font-mono text-[#5C4D3C] break-all select-all"></span>
+                        <button onclick="copyUrl()" class="ml-2 text-xs bg-white text-[#8C7853] border border-[#8C7853] px-3 py-1.5 rounded-lg hover:bg-[#8C7853] hover:text-white transition whitespace-nowrap cursor-pointer">
+                            <i class="fa-regular fa-copy mr-1"></i> 複製
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 工具 2: 番茄鐘 -->
+            <div id="pomodoro-tool" class="tool-view hidden bg-white p-8 rounded-2xl border border-[#E3D5CA] shadow-sm text-center">
+                <h2 class="text-xl font-bold text-[#5C4D3C] mb-2"><i class="fa-regular fa-clock mr-2 text-[#E07A5F]"></i>番茄時鐘</h2>
+                <p id="timer-status" class="text-xs text-amber-800 font-medium tracking-wider bg-[#F5EBE0] inline-block px-3 py-1 rounded-full mb-6">專注時間 (25m)</p>
+                
+                <!-- 倒數數字 -->
+                <div id="timer-display" class="text-6xl font-mono font-bold text-[#4A3E3D] tracking-tight mb-8">25:00</div>
+                
+                <!-- 控制按鈕 -->
+                <div class="flex justify-center space-x-4">
+                    <button id="btn-start" onclick="toggleTimer()" class="bg-[#E07A5F] text-white px-6 py-2.5 rounded-xl font-medium hover:bg-[#c9664b] transition text-sm w-28 cursor-pointer">
+                        <i class="fa-solid fa-play mr-1"></i> 開始
+                    </button>
+                    <button onclick="resetTimer()" class="bg-gray-200 text-gray-700 px-6 py-2.5 rounded-xl font-medium hover:bg-gray-300 transition text-sm w-28 cursor-pointer">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> 重設
+                    </button>
+                </div>
+            </div>
+
+            <!-- 工具 3: QR Code 產生器 -->
+            <div id="qrcode-tool" class="tool-view hidden bg-white p-8 rounded-2xl border border-[#E3D5CA] shadow-sm">
+                <h2 class="text-xl font-bold text-[#5C4D3C] mb-4"><i class="fa-solid fa-qrcode mr-2 text-[#3D5A80]"></i>QR Code 產生器</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">請輸入文字或網址：</label>
+                        <input type="text" id="qr-text" oninput="generateQRCode()" placeholder="輸入內容會即時更新..." class="w-full px-4 py-2 border border-[#E3D5CA] rounded-xl focus:outline-hidden focus:border-[#3D5A80] text-sm">
+                    </div>
+                    
+                    <!-- QR 顯示區 -->
+                    <div class="flex flex-col items-center justify-center py-6 bg-gray-50 rounded-xl border border-dashed border-[#E3D5CA]">
+                        <div id="qrcode" class="p-2 bg-white border border-gray-200 rounded-lg"></div>
+                        <button id="btn-download-qr" onclick="downloadQR()" class="hidden mt-4 text-xs bg-[#3D5A80] text-white px-4 py-2 rounded-lg hover:bg-[#2b4261] transition cursor-pointer">
+                            <i class="fa-solid fa-download mr-1"></i> 下載圖片
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-4 text-xs text-gray-400 border-t border-[#E3D5CA] bg-[#FDFBF7]">
+        &copy; 2026 WorkSpace Toolbox. Built for productivity.
+    </footer>
+
+    <!-- ================= JAVASCRIPT 功能邏輯 ================= -->
+    <script>
+        // --- 1. 頁面切換控制 ---
+        function switchTool(toolId) {
+            document.getElementById('dashboard-view').classList.add('hidden');
+            document.getElementById('tool-container').classList.remove('hidden');
+            document.getElementById('nav-back').classList.remove('hidden');
+            
+            // 隱藏所有工具，只顯示點擊的那一個
+            document.querySelectorAll('.tool-view').forEach(view => view.classList.add('hidden'));
+            document.getElementById(toolId).classList.remove('hidden');
+
+            // 如果打開的是 QR 碼工具，確保初次顯示
+            if(toolId === 'qrcode-tool') { generateQRCode(); }
+        }
+
+        function showDashboard() {
+            document.getElementById('dashboard-view').classList.remove('hidden');
+            document.getElementById('tool-container').classList.add('hidden');
+            document.getElementById('nav-back').classList.add('hidden');
+        }
+
+        // --- 2. 縮短網址功能 (MVP採用模擬本地生成) ---
+        function shortenUrl() {
+            const longUrl = document.getElementById('long-url').value.trim();
+            if(!longUrl) return alert('請輸入網址');
+            
+            // 模擬生成短網址 (實際環境可對接 TinyURL / bit.ly API)
+            const randomCode = Math.random().toString(36).substring(2, 7);
+            const shortUrl = `https://t.ly/${randomCode}`;
+            
+            document.getElementById('result-url').innerText = shortUrl;
+            document.getElementById('short-url-result').classList.remove('hidden');
+        }
+
+        function copyUrl() {
+            const urlText = document.getElementById('result-url').innerText;
+            navigator.clipboard.writeText(urlText).then(() => {
+                alert('短網址已複製到剪貼簿！');
+            });
+        }
+
+        // --- 3. 番茄鐘功能 ---
+        let timer;
+        let isRunning = false;
+        let isFocusMode = true; // true: 25分專注, false: 5分休息
+        let timeLeft = 25 * 60; 
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+            const secs = (timeLeft % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').innerText = `${mins}:${secs}`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('btn-start');
+            if (isRunning) {
+                // 暫停
+                clearInterval(timer);
+                isRunning = false;
+                btn.innerHTML = '<i class="fa-solid fa-play mr-1"></i> 開始';
+                btn.className = btn.className.replace('bg-amber-600', 'bg-[#E07A5F]');
+            } else {
+                // 開始
+                isRunning = true;
+                btn.innerHTML = '<i class="fa-solid fa-pause mr-1"></i> 暫停';
+                btn.className = btn.className.replace('bg-[#E07A5F]', 'bg-amber-600');
+                
+                timer = setInterval(() => {
+                    if (timeLeft > 0) {
+                        timeLeft--;
+                        updateTimerDisplay();
+                    } else {
+                        // 時間到，切換模式
+                        clearInterval(timer);
+                        isRunning = false;
+                        isFocusMode = !isFocusMode;
+                        timeLeft = isFocusMode ? 25 * 60 : 5 * 60;
+                        document.getElementById('timer-status').innerText = isFocusMode ? '專注時間 (25m)' : '休息時間 (5m)';
+                        alert(isFocusMode ? '休息結束，開始專注！' : '專注結束，休息一下吧！');
+                        resetTimer();
+                    }
+                }, 1000);
+            }
+        }
+
+        document.cookie = "cross-site-cookie=bar; SameSite=None; Secure";
+
+        function resetTimer() {
+            clearInterval(timer);
+            isRunning = false;
+            isFocusMode = true;
+            timeLeft = 25 * 60;
+            document.getElementById('timer-status').innerText = '專注時間 (25m)';
+            updateTimerDisplay();
+            const btn = document.getElementById('btn-start');
+            btn.innerHTML = '<i class="fa-solid fa-play mr-1"></i> 開始';
+        }
+
+        // --- 4. QR Code 生成功能 ---
+        let qrcodeInstance = null;
+
+        function generateQRCode() {
+            const text = document.getElementById('qr-text').value.trim() || "https://example.com";
+            const downloadBtn = document.getElementById('btn-download-qr');
+            
+            document.getElementById('qrcode').innerHTML = ""; // 清空舊的
+            
+            qrcodeInstance = new QRCode(document.getElementById("qrcode"), {
+                text: text,
+                width: 160,
+                height: 160,
+                colorDark : "#4A3E3D",
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.H
+            });
+
+            // 顯示下載按鈕
+            if(document.getElementById('qr-text').value.trim()) {
+                downloadBtn.classList.remove('hidden');
+            } else {
+                downloadBtn.classList.add('hidden');
+            }
+        }
+
+        function downloadQR() {
+            const img = document.querySelector('#qrcode img');
+            if (img) {
+                const link = document.createElement('a');
+                link.href = img.src;
+                link.download = 'qrcode.png';
+                link.click();
+            }
+        }
+
+        // 註冊簡單的 Service Worker 實現 PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('data:text/javascript,self.addEventListener(%22fetch%22,e=>{})');
+            });
+        }
+    </script>
+</body>
+</html>
